@@ -1,17 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
 
-const SUBSCRIBERS_FILE = path.join(process.cwd(), "content/subscribers.json");
-
-async function getSubscribers(): Promise<string[]> {
-  try {
-    const data = await fs.readFile(SUBSCRIBERS_FILE, "utf-8");
-    return JSON.parse(data);
-  } catch {
-    return [];
-  }
-}
+// In-memory subscriber tracking for the current instance
+// For production persistence, integrate with an email service (Mailchimp, Brevo, etc.)
+const subscribers = new Set<string>();
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,15 +12,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
-    const subscribers = await getSubscribers();
-
-    if (subscribers.includes(email)) {
+    if (subscribers.has(email)) {
       return NextResponse.json({ message: "Already subscribed", success: true });
     }
 
-    subscribers.push(email);
-    await fs.mkdir(path.dirname(SUBSCRIBERS_FILE), { recursive: true });
-    await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(subscribers, null, 2));
+    subscribers.add(email);
+    console.log(`New newsletter subscriber: ${email}`);
 
     return NextResponse.json({ message: "Subscribed successfully", success: true });
   } catch (error) {

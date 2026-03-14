@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Required for @opennextjs/cloudflare deployment
+  // See: https://opennext.js.org/cloudflare
 };
 
 export default nextConfig;
