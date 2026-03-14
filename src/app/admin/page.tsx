@@ -358,7 +358,20 @@ export default function AdminPage() {
                         <p className="text-sm font-bold text-primary">{product.price} MAD</p>
                       </div>
                       <button
-                        onClick={() => removeProduct(product.id)}
+                        onClick={() => {
+                          // Clean up R2 images if stored there
+                          product.images.forEach((img) => {
+                            if (img.startsWith("/api/images/")) {
+                              const key = img.replace("/api/images/", "");
+                              fetch("/api/images", {
+                                method: "DELETE",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ key }),
+                              }).catch(() => {});
+                            }
+                          });
+                          removeProduct(product.id);
+                        }}
                         className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-500"
                         aria-label="Delete product"
                       >
