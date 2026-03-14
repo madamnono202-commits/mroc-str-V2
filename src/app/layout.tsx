@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { generateOrganizationSchema, generateWebsiteSchema, generateLocalBusinessSchema } from "@/lib/seo-engine";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -81,36 +82,24 @@ export default function RootLayout({
     <html lang="fr" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Zidni Store",
-              url: "https://zidnistore.ma",
-              logo: "https://zidnistore.ma/logo.png",
-              description:
-                "Première plateforme e-commerce marocaine offrant des produits de qualité avec livraison rapide.",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "123 Boulevard Mohammed V",
-                addressLocality: "Casablanca",
-                addressCountry: "MA",
-              },
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+212-522-000-000",
-                contactType: "customer service",
-                availableLanguage: ["French", "Arabic"],
-              },
-              sameAs: [
-                "https://facebook.com/zidnistore",
-                "https://instagram.com/zidnistore",
-                "https://twitter.com/zidnistore",
-                "https://linkedin.com/company/zidnistore",
-              ],
-            }),
+            __html: JSON.stringify(generateOrganizationSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(generateWebsiteSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(generateLocalBusinessSchema()),
           }}
         />
       </head>
